@@ -1,0 +1,426 @@
+{
+  "vod-review": [
+    {
+      "text": "I don't, I don't know how anybody can sit here and actually fucking watch this and listen to this shit.",
+      "confidence": "high"
+    }
+  ],
+  "twitch-account": [
+    {
+      "text": "How about, uh, Dad, you make a Twitch account, so you, if you say some fucked up shit, you're liable and you get banned and I'm chilling.",
+      "confidence": "high"
+    },
+    {
+      "text": "How about uh Dad you make a Twitch account so you if you say some fucked up shit you're liable and you get banned and I'm chilling",
+      "confidence": "medium"
+    }
+  ],
+  "cursive": [
+    {
+      "text": "Uh, I speak cursive, yeah. Sometimes I can speak in hieroglyphs and shit.",
+      "confidence": "high"
+    }
+  ],
+  "chopper": [
+    {
+      "text": "I'm about to get another chopper gunner.",
+      "confidence": "high"
+    }
+  ],
+  "take-your-time": [
+    {
+      "text": "I said, do your thing, man, take your time. You here in a minute, you're here in a minute. If you're here in an hour, you're here in an hour. If you don't show up, you don't show up. It is what it is. No problem.",
+      "confidence": "medium"
+    },
+    {
+      "text": "I said do your thing man take your time if you're here in a minute you're here in a minute if you're here in an hour you're here in an hour if you don't show up you don't show up it is what it is no problem",
+      "confidence": "high"
+    }
+  ],
+  "twitch-subtitles": [
+    {
+      "text": "They could, yeah, but it's expensive to run across the the platform, yeah.",
+      "confidence": "high"
+    },
+    {
+      "text": "They could yeah but it's expensive to run it across the the platform yeah",
+      "confidence": "medium"
+    }
+  ],
+  "table-math": [
+    {
+      "text": "Since I'm locked on ten, right? It would be my ten, your fifteen, the twenty-five total.",
+      "confidence": "high"
+    },
+    {
+      "text": "Since I'm locked on ten right it would be my ten your fifteen twenty five total",
+      "confidence": "high"
+    }
+  ],
+  "mega-cooking": [
+    {
+      "text": "I want these teams, these AI guys, to start mega cooking on some cars.",
+      "confidence": "high"
+    }
+  ],
+  "back-to-work": [
+    {
+      "text": "I want you to scold them and tell 'em to get to work and put all the agents at work. They're not doing any more biomes. We need new biomes. Get everybody back to work before I get really mad.",
+      "confidence": "high"
+    },
+    {
+      "text": "I want you to scold them and tell them to get to work and put all the agents at work. They're not doing any more biomes. We need new biomes! Get everybody back to work before I get really mad!",
+      "confidence": "high"
+    }
+  ],
+  "swarm": [
+    {
+      "text": "Me and Claude, we have a code. When I say swarm, he hires the most sophisticated agents wherever he can find them.",
+      "confidence": "high"
+    }
+  ],
+  "cook-mode": [
+    {
+      "text": "I am asking you to listen. Um, so, when I say swarm, we're going cook mode. Understood?",
+      "confidence": "high"
+    }
+  ],
+  "jungle": [
+    {
+      "text": "Yo, loads of toads, welcome to the jungle! Thanks for subscribing!",
+      "confidence": "high"
+    }
+  ],
+  "condensation": [
+    {
+      "text": "Water collects as droplets on a cold surface when humid hair is in contact with. So you make water?",
+      "confidence": "medium"
+    },
+    {
+      "text": "Water collects as droplets on a cold surface when humid air is in contact with so you make water",
+      "confidence": "high"
+    }
+  ],
+  "six-consoles": [
+    {
+      "text": "Sound filter, six monitors, pedals, drums, um, uh, gaming guitar controllers, six consoles, ten computers.",
+      "confidence": "high"
+    }
+  ],
+  "dog-cam": [
+    {
+      "text": "Sound pads, speakers, antenna, satellite, dog, dog cam, cat cam, cat tree.",
+      "confidence": "high"
+    },
+    {
+      "text": "Sound pads speakers antenna satellite dog dog cam cat cam cat tree",
+      "confidence": "high"
+    }
+  ],
+  "delay": [
+    {
+      "text": "Fifteen min delay. And then what? Then what? I talk to myself like some crazy complete idiot?",
+      "confidence": "high"
+    },
+    {
+      "text": "Fifteen minute delay and then what then what I talk to myself like some crazy complete idiot",
+      "confidence": "high"
+    }
+  ],
+  "viewers": [
+    {
+      "text": "Dude, the, the viewers will grow up, have children, go to college, graduate, get married, get six kids, die, come back alive, get rezzed!",
+      "confidence": "high"
+    }
+  ],
+  "cs-round": [
+    {
+      "text": "I didn't throw it yet. Want me to throw it?",
+      "confidence": "high"
+    }
+  ],
+  "enunciate": [
+    {
+      "text": "Me and coworker Sodapoppin both work with a guy, and that guy is pretty good at what he does.",
+      "confidence": "high"
+    }
+  ],
+  "microphone": [
+    {
+      "text": "Is that better? This is the Sennheiser wireless mic.",
+      "confidence": "high"
+    }
+  ],
+  "turtles": [
+    {
+      "text": "But the shell on turtles, do they spawn with it?",
+      "confidence": "high"
+    }
+  ],
+  "hairlines": [
+    {
+      "text": "My family, dude, has literally perfect hair, perfect hairlines. They had hair until like ninety degrees, uh, old.",
+      "confidence": "high"
+    }
+  ],
+  "fishing": [
+    {
+      "text": "I have, I have a question. Why didn't they just, at the end of the line, put a hook, put a hook on it, right? And as soon as they caught the, the tiger...",
+      "confidence": "high"
+    }
+  ],
+  "my-cat": [
+    {
+      "text": "Not only does my cat do nothing, nothing crazy at all. You know what my cat does, dude? My cat can't even be petted properly.",
+      "confidence": "high"
+    },
+    {
+      "text": "Not only does my cat do nothing nothing crazy at all you know what my cat does dude my cat can't even be petted properly",
+      "confidence": "high"
+    }
+  ],
+  "incubator": [
+    {
+      "text": "He microwaved it! Oh, it's the incubator.",
+      "confidence": "high"
+    }
+  ],
+  "floor": [
+    {
+      "text": "I just drop down like a dumbass.",
+      "confidence": "high"
+    },
+    {
+      "text": "I just dropped down like a dumbass",
+      "confidence": "high"
+    }
+  ],
+  "i-spoke-clearly": [
+    {
+      "text": "Wait, I spoke clearly, bitch. That was fine.",
+      "confidence": "high"
+    }
+  ],
+  "shopping-list": [
+    {
+      "text": "We're getting, uh, fifteen, fifteen, fifteen bullshit, uh, two bullshit and one, uh, shit.",
+      "confidence": "high"
+    }
+  ],
+  "fortune": [
+    {
+      "text": "Jam a man of fortune, and J must seek my fortune. Henry Avery's, nineteen ninety-four.",
+      "confidence": "high"
+    }
+  ],
+  "freezing": [
+    {
+      "text": "Do you guys like get colds when, uh, when it's freezing?",
+      "confidence": "high"
+    }
+  ],
+  "pizza": [
+    {
+      "text": "I made a pizza! Not a door, man!",
+      "confidence": "high"
+    }
+  ],
+  "poll": [
+    {
+      "text": "Fuck it. Just, just interpret the questions how you, however the fuck you want it, chat. Just fucking vote.",
+      "confidence": "high"
+    }
+  ],
+  "work-hard": [
+    {
+      "text": "Work hard, and it's all gonna fucking pan out in the end.",
+      "confidence": "high"
+    }
+  ],
+  "out-here": [
+    {
+      "text": "No, we were out here. Shut up, shut up. We were out here fucking risking our lives, man.",
+      "confidence": "high"
+    }
+  ],
+  "reciprocation": [
+    {
+      "text": "Fuck, man! I'm not, I'm not faking this, dickhead. Give me a minute. There was not reciprocation.",
+      "confidence": "medium"
+    }
+  ],
+  "emotes": [
+    {
+      "text": "I can spam my own chat. You can type like eight emotes in single messages in ten seconds. It's too fast.",
+      "confidence": "high"
+    }
+  ],
+  "get-there": [
+    {
+      "text": "That is really unhealthy to think that you're gonna be happy once you get there, once you get there.",
+      "confidence": "high"
+    }
+  ],
+  "ore": [
+    {
+      "text": "Chat, what counts as ore? Ore or everything? Does, is stone an ore?",
+      "confidence": "high"
+    }
+  ],
+  "quit": [
+    {
+      "text": "You're all so bad, like quit the game! There's so many things you can do with your time than playing Fortnite! You're fucking trash!",
+      "confidence": "high"
+    }
+  ],
+  "escape": [
+    {
+      "text": "Hi, xQc. Excited to get started on how to escape my owner.",
+      "confidence": "high"
+    }
+  ],
+  "second-camera": [
+    {
+      "text": "So then what happened is, I guess, I guess I can't put my second, I, I can't put my cam on. I need to get a second camera.",
+      "confidence": "medium"
+    }
+  ],
+  "alert": [
+    {
+      "text": "Okay, alert! We have a problem. We have a problem. We are getting mogged. I don't know if you know what that means, but we are currently getting mogged.",
+      "confidence": "medium"
+    }
+  ],
+  "benchmark": [
+    {
+      "text": "Another game is looking better than us in certain ways, and we must do better.",
+      "confidence": "high"
+    }
+  ],
+  "astra": [
+    {
+      "text": "Okay, Astra has now been promoted and hired into the main squad. Welcome that, that squad to the main team. The Avengers are now assembled.",
+      "confidence": "medium"
+    }
+  ],
+  "fired": [
+    {
+      "text": "I said I liked it. I lied just to see and test you. All fired!",
+      "confidence": "high"
+    }
+  ],
+  "theseus": [
+    {
+      "text": "No, it's the ship of Theseus.",
+      "confidence": "high"
+    }
+  ],
+  "keeping-up": [
+    {
+      "text": "Dude, you're more delusional than you're annoying. That's fucking crazy! Fuck, man.",
+      "confidence": "high"
+    }
+  ],
+  "bots": [
+    {
+      "text": "And it's time to stop this fucking bot fucking behavior, man. It's fucking stupid as shit, dude.",
+      "confidence": "high"
+    }
+  ],
+  "viewership": [
+    {
+      "text": "By always showing people, by always showing people that, uh, that, uh, that's how it works, we get nowhere, dude.",
+      "confidence": "high"
+    }
+  ],
+  "cars": [
+    {
+      "text": "Now here's what I want you to do! You're going to go on the internet. You're gonna find real cars. You're gonna download and catalog blueprints!",
+      "confidence": "high"
+    }
+  ],
+  "bottom-string": [
+    {
+      "text": "Do I go get, do I go get get my my my bottom swing or not? I mean I get bottom swing, right? Do I go get my bottom swing or not? Maybe there's a little bit of swing that left down there. I don't know what he's saying.",
+      "confidence": "low"
+    },
+    {
+      "text": "Do I go get do I go get get my my my bottom string or not I mean I get bottom string right do I go get my bottom string or not maybe there's a little bit of string left down there I don't know what he's saying",
+      "confidence": "medium"
+    }
+  ],
+  "documentaries": [
+    {
+      "text": "No no no, yeah yeah, I'm I'm ? I seen some of these documentaries. I ain't believing none of that. Hey, the ? government ain't no getting no ? my sample ? give my three ?",
+      "confidence": "low"
+    }
+  ],
+  "blue-shirt": [
+    {
+      "text": "What the fuck are you fucking four man diving for a fucking ? in jungle? Fuck you, what what what what what have you been smoking?",
+      "confidence": "low"
+    },
+    {
+      "text": "What the fuck are you a fucking ? for a fucking ? journal fuck yeah what what what what what what have you been smoking",
+      "confidence": "low"
+    }
+  ],
+  "moon-runes": [
+    {
+      "text": "The the the problem I have with this is that it did. There's no way anybody would fall for this that it's real.",
+      "confidence": "medium"
+    },
+    {
+      "text": "The the the the problem I have with this is that it dude there's no way any of you would fall for this that it's real",
+      "confidence": "medium"
+    }
+  ],
+  "rooftop": [
+    {
+      "text": "Guys, what the fuck is going on?",
+      "confidence": "medium"
+    }
+  ],
+  "my-goals": [
+    {
+      "text": "'Cause I get mad, man. I I get mad and I get sad, dude. ? I felt like I had energy. It's an opportunity of a lifetime to go go go ? reach my goals, dude. It's just, it's, it's crushing because there's so much invested in in something that I don't get the final goal, right?",
+      "confidence": "low"
+    },
+    {
+      "text": "'Cause I get mad man I I get mad and I get sad dude I I I felt like I had it dude it's just an opportunity of a lifetime to go go go a hundred percent and didn't reach my goals dude it's just it it it's crushing because there's so much invested in in something that I don't get to to my goal right",
+      "confidence": "low"
+    }
+  ],
+  "beacon": [
+    {
+      "text": "Deliver to the bacon, deliver to the bacon.",
+      "confidence": "low"
+    },
+    {
+      "text": "Deliver it to the bacon deliver it to the bacon",
+      "confidence": "medium"
+    }
+  ],
+  "controller": [
+    {
+      "text": "Hey, I did pretty good. I, hey, thirty thirty-nine on my second game with controller. I'm I'm doing pretty good, no?",
+      "confidence": "medium"
+    },
+    {
+      "text": "Hey I did pretty good I hey thirty thirty nine on my second game of controller I'm I'm doing pretty good no",
+      "confidence": "medium"
+    }
+  ],
+  "the-city": [
+    {
+      "text": "? probably went into the city to heal some, a little bit.",
+      "confidence": "medium"
+    }
+  ],
+  "going-somewhere": [
+    {
+      "text": "Oh wait, oh, what's she doing? Uh, well, uh, why's she dropping off?",
+      "confidence": "low"
+    }
+  ]
+}

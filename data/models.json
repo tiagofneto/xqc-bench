@@ -1,0 +1,21 @@
+{
+  "selection": {
+    "rule": "Top ten by weekly transcription requests",
+    "through": "2026-12-11",
+    "publisher": "OpenRouter",
+    "url": "https://openrouter.ai/rankings/transcription",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "models": [
+    { "id": "openai/whisper-large-v3-turbo", "name": "Whisper Large V3 Turbo", "author": "OpenAI" },
+    { "id": "openai/whisper-large-v3", "name": "Whisper Large V3", "author": "OpenAI" },
+    { "id": "microsoft/mai-transcribe-2", "name": "MAI-Transcribe 2", "author": "Microsoft" },
+    { "id": "microsoft/mai-transcribe-2.5", "name": "MAI-Transcribe 2.5", "author": "Microsoft" },
+    { "id": "elevenlabs/scribe-v2", "name": "Scribe v2", "author": "ElevenLabs" },
+    { "id": "openai/gpt-transcribe", "name": "GPT Transcribe", "author": "OpenAI" },
+    { "id": "openai/gpt-4o-mini-transcribe", "name": "GPT-4o Mini Transcribe", "author": "OpenAI" },
+    { "id": "x-ai/grok-stt-2.0", "name": "Grok STT 2.0", "author": "xAI" },
+    { "id": "qwen/qwen3-asr-1.7b", "name": "Qwen3 ASR 1.7B", "author": "Qwen" },
+    { "id": "assemblyai/universal-3-6-pro", "name": "Universal-3.6 Pro", "author": "AssemblyAI" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "edition": "1.0",
+  "api": "https://openrouter.ai/api/v1/audio/transcriptions",
+  "options": {
+    "language": "en",
+    "response_format": "json"
+  },
+  "audio": { "format": "wav", "sampleRate": 16000, "channels": 1, "bits": 16 },
+  "metric": "corpus-wer",
+  "normalizer": "en-verbatim-v1",
+  "resampling": { "group": "event", "seed": 20261212, "draws": 10000 }
+}

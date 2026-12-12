@@ -1,0 +1,8 @@
+.local
+.work
+.venv
+public
+data
+results
+dist
+package-lock.json
