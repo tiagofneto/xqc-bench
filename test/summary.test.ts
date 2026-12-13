@@ -111,3 +111,29 @@ test('paired bootstrap draws related clips together', () => {
   assert.deepEqual(pairedInterval(x, y), [0, 0])
   assert.throws(() => bootstrap(rows, clips, { ...config, seed: 0 }))
 })
+
+test('machine-readable scorecards preserve ties, partial coverage and unscored items', async () => {
+  const { report, scoreCsv } = await import('../src/core/report.ts')
+  const rows = leaderboard(models, index, clips)
+  const data = report(rows, clips, { draws: 1000, group: 'event', seed: 42 })
+  assert.equal(data.referenceWords, 4)
+  assert.equal(data.clips, 4)
+  assert.equal(data.scored, 3)
+  assert.equal(data.events, 2)
+  assert.equal(data.comparisonModel, 'x')
+  assert.deepEqual(data.results[1].difference95, [0, 0])
+  assert.equal(data.results[3].wer, null)
+  assert.equal(data.results[3].interval95, null)
+  const csv = scoreCsv(data)
+  assert.equal(csv.trim().split('\r\n').length, 1 + rows.length)
+  assert.equal(csv.split('\r\n')[1].split(',')[2], '0.25')
+  const challenge = [clips[3]]
+  const unresolved = report(leaderboard(models, index, challenge), challenge, {
+    draws: 50,
+    group: 'event',
+    seed: 42,
+  })
+  assert.ok(
+    unresolved.results.every((r) => r.interval95 === null && r.wer === null && r.rank === null),
+  )
+})
