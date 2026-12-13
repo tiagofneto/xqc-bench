@@ -1,0 +1,26 @@
+{
+  "edition": "1.0",
+  "inputsCommit": "3f6cd9973af46e17f58670affc771da6315ea0ed",
+  "startedAt": "2026-12-13T00:00:47.945Z",
+  "completedAt": "2026-12-13T00:03:55.755Z",
+  "node": "v24.22.3",
+  "attempts": 600,
+  "successful": 600,
+  "retries": 0,
+  "blankResponses": 1,
+  "inputSeconds": 366.598,
+  "usageUsd": {
+    "router": 0.09328271,
+    "upstream": 0.0413425,
+    "total": 0.13462521
+  },
+  "sha256": {
+    "data/clips.json": "ea8c7ebf3ccbf5f305ce9c8b35489935beb7f0918002f74c6356ea1641f95eaa",
+    "data/protocol.json": "78256835568cd0fcdca0b133fe0978bb54f901ae22ac6b01e110044b5d82bee0",
+    "data/models.json": "dd51f03969798e8d4c80d1432d39260774001fe637a4d168f38c78e39ee9e441",
+    "data/listening.json": "e4fe84575faf60e6d0073defca59608025c34251abd951dae6884201509fcc5e",
+    "data/sources.json": "f648c53ada464dd521023c3879e70e39603a04c17ef98065b60e0651c1eea0b7",
+    "results/responses.json": "0b05c53497c554233938e2f72121c269a5760f158d87d6fcb981f02e722446a4",
+    "results/scorecard.json": "3c43f17bd806f80bf50d1f1f0ceb16b6cf16d461c4bd59fbe36ec851c5b0d1a7"
+  }
+}

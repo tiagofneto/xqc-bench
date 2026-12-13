@@ -1,13 +1,18 @@
 import { join } from 'node:path'
 import { readFileSync, readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { clips, models, protocol, readWav, root } from './dataset.ts'
-import { scored, wordCount } from '../src/core/summary.ts'
+import { clips, models, protocol, readWav, root, sha256 } from './dataset.ts'
+import { scored, wordCount, leaderboard, indexPredictions } from '../src/core/summary.ts'
 import { duration, type Source } from '../src/core/types.ts'
 import { words } from '../src/core/normalize.ts'
 import origins from '../data/sources.json' with { type: 'json' }
 import readings from '../data/listening.json' with { type: 'json' }
 import crops from '../data/framing.json' with { type: 'json' }
+
+import { release } from './runs.ts'
+import { report } from '../src/core/report.ts'
+import metadata from '../results/run.json' with { type: 'json' }
+import scorecard from '../results/scorecard.json' with { type: 'json' }
 
 const sources: Record<string, Source> = origins
 const listening: Record<string, { text: string; confidence: string }[]> = readings
@@ -126,3 +131,33 @@ function verifyInputs() {
 }
 
 verifyInputs()
+
+function verifyRelease() {
+  for (const [file, digest] of Object.entries(metadata.sha256)) {
+    assert.equal(sha256(readFileSync(join(root, file))), digest, file)
+  }
+  const snapshot = release()
+  assert.deepEqual(snapshot.models, models)
+  assert.equal(snapshot.predictions.length, models.length * clips.length)
+  assert.equal(metadata.edition, protocol.edition)
+  assert.equal(metadata.successful, snapshot.predictions.length)
+  assert.equal(metadata.successful + metadata.retries, metadata.attempts)
+  assert.equal(metadata.blankResponses, snapshot.predictions.filter((p) => !p.text.trim()).length)
+  assert.equal(metadata.inputSeconds, clips.reduce((n, c) => n + c.endMs - c.startMs, 0) / 1000)
+  for (const p of snapshot.predictions) {
+    assert.ok(
+      Date.parse(p.date) >= Date.parse(metadata.startedAt) &&
+        Date.parse(p.date) <= Date.parse(metadata.completedAt),
+    )
+    assert.ok(Number.isInteger(p.latencyMs) && p.latencyMs >= 0)
+    assert.ok(p.cost === null || (Number.isFinite(p.cost) && p.cost >= 0))
+  }
+  const index = indexPredictions(snapshot, clips)
+  const rows = leaderboard(models, index, clips)
+  assert.deepEqual(report(rows, clips, protocol.resampling), scorecard)
+  console.log(
+    `Matched all ${metadata.successful} saved responses and ${rows.length} scores, including paired intervals.`,
+  )
+}
+
+verifyRelease()
