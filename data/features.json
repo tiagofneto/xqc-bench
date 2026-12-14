@@ -1,0 +1,8 @@
+[
+  { "id": "vod-review", "crop": [ 0, 310, 532, 338 ], "second": 0.1 },
+  { "id": "take-your-time", "crop": [ 0, 100, 426, 270 ], "second": 3.7 },
+  { "id": "swarm", "crop": [ 0, 28, 434, 276 ], "second": 2.15 },
+  { "id": "theseus", "crop": [ 0, 106, 440, 280 ], "second": 1.15 },
+  { "id": "hairlines", "crop": [ 190, 36, 840, 534 ], "second": 2.24 },
+  { "id": "i-spoke-clearly", "crop": [ 484, 550, 574, 364 ], "second": 1.08 }
+]

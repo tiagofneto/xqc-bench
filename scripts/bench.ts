@@ -1,48 +1,30 @@
 import { parseArgs } from 'node:util'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { clips, models, readWav, root } from './dataset.ts'
+import { models, readWav, root } from './dataset.ts'
 import { duration } from '../src/core/types.ts'
-import { asModel, catalog, client } from './openrouter.ts'
-import {
-  combine,
-  defaultRun,
-  empty,
-  exposure,
-  locked,
-  readRun,
-  release,
-  remaining,
-  runPath,
-  saveJson,
-} from './runs.ts'
+import { catalog, client } from './openrouter.ts'
+import { defaultRun, exposure, locked, readRun, runPath, saveJson } from './runs.ts'
 import { dispatch, reserveUsd } from './dispatch.ts'
+import { planRun, previewCommand } from './plan.ts'
 
 const help = `
-npm run models                              List public OpenRouter STT models
+npm run models                              List available OpenRouter STT models
 npm run bench                               Plan only, offline
-npm run bench -- --add deepgram/nova-3       Plan an extra model, reuse published results
+npm run bench -- --add deepgram/nova-3       Plan an extra model, reuse original results
 npm run bench -- --add deepgram/nova-3 --live  Send uncached pairs
 npm run bench -- --fresh replay-1 --live     Isolated replay, resume by repeating the name
 
   --live                  Opt into paid transcription
   --add ID,ID             Include more transcription slugs (XQC_EXTRA_MODELS)
   --models ID,ID          Override model list (XQC_MODELS)
-  --clip ID,ID            Restrict to selected clip IDs
-  --limit N               At most N missing model/clip pairs
-  --fresh NAME            Separate cache, no published results
+  --clip ID,ID            Select clip IDs or use --clip all
+  --limit N               At most N missing pairs this time, plus retries
+  --fresh NAME            Separate cache with saved model, clip and budget settings
   --budget USD            Cumulative run guard (XQC_BUDGET_USD, default 2)
   --concurrency N         1–8 concurrent requests (default 2)
   --allow-unlisted        Skip the catalog check for a private model
 `
-function list(arg?: string) {
-  return (
-    arg
-      ?.split(',')
-      .map((s) => s.trim())
-      .filter(Boolean) ?? []
-  )
-}
 function positive(arg: string | undefined, fallback: number) {
   if (arg === undefined) return fallback
   const n = Number(arg)
@@ -56,7 +38,7 @@ async function main() {
     const available = await catalog()
     const ids = new Set(models.map((m) => m.id))
     for (const m of available) console.log(ids.has(m.id) ? '*' : ' ', m.id.padEnd(59), m.name)
-    console.log(available.length + ' public transcription models. * = original xQc Bench panel.')
+    console.log(available.length + ' available transcription models. * = original xQc Bench panel.')
     return
   }
   const { values: v } = parseArgs({
@@ -79,32 +61,17 @@ async function main() {
   }
   const envFile = join(root, '.env')
   if (existsSync(envFile)) process.loadEnvFile(envFile)
-  const budget = Number(v.budget ?? process.env.XQC_BUDGET_USD ?? 2)
   const concurrency = positive(v.concurrency, 2)
   const limit = positive(v.limit, Infinity)
   if (concurrency > 8) throw new Error('Use at most 8 concurrent requests.')
-  if (!Number.isFinite(budget) || budget <= 0)
-    throw new Error('Budget must be a positive number in USD.')
-  const base = list(v.models ?? process.env.XQC_MODELS)
-  if (v.models !== undefined && !base.length) throw new Error('No models selected.')
-  const ids = new Set([
-    ...(base.length ? base : models.map((m) => m.id)),
-    ...(v.models === undefined ? list(process.env.XQC_EXTRA_MODELS) : []),
-    ...list(v.add),
-  ])
-  const panel = [...ids].map((id) => asModel(id))
-  const selection = new Set(list(v.clip))
-  const inputs = v.clip === undefined ? clips : clips.filter((c) => selection.has(c.id))
-  if (!inputs.length || (v.clip !== undefined && inputs.length !== selection.size))
-    throw new Error('Check clip IDs in data/clips.json.')
   if (v.fresh === defaultRun) throw new Error('Choose a run name other than “local”.')
   const name = v.fresh ?? defaultRun
   const path = runPath(name)
 
   async function plan() {
     const run = readRun(path)
-    const cache = combine(v.fresh ? empty() : release(), run)
-    const missing = remaining(panel, inputs, cache)
+    const { settings, panel, inputs, missing } = planRun(run, v, process.env)
+    const { budget } = settings
     const jobs = missing.slice(0, limit)
     const seconds = jobs.reduce((sum, j) => sum + duration(j.clip), 0)
     console.log(
@@ -149,12 +116,11 @@ async function main() {
       for (const job of jobs) {
         const info = known.get(job.model.id)
         if (!info)
-          throw new Error(
-            job.model.id + ' is missing from the public STT catalog. Check npm run models.',
-          )
+          throw new Error(job.model.id + ' is missing from the STT catalog. Check npm run models.')
         job.model = info
       }
     }
+    run.settings = settings
     let stopped = false
     const interrupt = () => {
       stopped = true
@@ -207,6 +173,8 @@ async function main() {
       if (result.failed.length)
         console.error('Stopped dispatching for ' + result.failed.join(', ') + '.')
       if (result.halted) console.error(result.halted)
+      if (result.completed < missing.length)
+        console.log('Preview remaining pairs with ' + previewCommand(v, settings))
       if (result.completed !== jobs.length || result.halted) process.exitCode = 1
     } finally {
       process.off('SIGINT', interrupt)

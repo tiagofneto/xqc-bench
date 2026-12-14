@@ -1,0 +1,352 @@
+.challenge {
+  max-width: 680px;
+}
+.challenge-intro {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 620px;
+  margin-top: 12px;
+}
+.challenge-intro strong {
+  color: var(--ink);
+}
+.round {
+  margin-top: 30px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 27px 30px 29px;
+  box-shadow: 0 6px 16px #30345207;
+}
+.round-title,
+.stages,
+.answer-buttons,
+.challenge-foot,
+.challenge-foot p,
+.challenge-toolbar,
+.small-row strong {
+  display: flex;
+  align-items: center;
+}
+.round-title,
+.answer-buttons,
+.challenge-foot {
+  justify-content: space-between;
+}
+.round-title {
+  font-size: 15px;
+  font-weight: 570;
+  margin-bottom: 16px;
+}
+.stages {
+  gap: 5px;
+  width: min(42%, 180px);
+}
+.stages span {
+  width: 20%;
+  height: 4px;
+  background: var(--line);
+  border-radius: 4px;
+}
+.stages .now {
+  background: #a19bfa;
+}
+.stages .done {
+  background: var(--accent);
+}
+.answer {
+  margin-top: 24px;
+}
+.answer label,
+.reveal h3 {
+  font-size: 15px;
+  font-weight: 590;
+}
+.answer textarea {
+  font-size: 17px;
+  line-height: 1.55;
+  padding: 13px 15px;
+}
+.answer-buttons {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 21px;
+}
+.answer-buttons .text-button {
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 36px;
+}
+.answer-buttons .text-button:hover {
+  color: var(--action);
+}
+.answer-buttons .text-button span {
+  font-size: 13px;
+  font-weight: 410;
+}
+.answer-buttons .primary {
+  min-height: 43px;
+  padding-inline: 19px;
+}
+.challenge-foot {
+  padding-block: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.challenge-foot p {
+  color: var(--muted);
+  font-size: 13px;
+  gap: 7px;
+}
+.challenge-foot .copy {
+  font-size: 13px;
+  margin-right: -10px;
+}
+.restart-round {
+  min-height: 32px;
+  margin-block: -6px;
+  color: var(--action);
+  font-weight: 520;
+}
+.restart-round:hover {
+  text-decoration: underline;
+}
+.round-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+.round-note a {
+  color: var(--action);
+}
+.reveal h2 {
+  color: var(--action);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  outline: none;
+}
+.reveal h2 + p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.reveal h3 {
+  margin-top: 20px;
+  letter-spacing: -0.012em;
+}
+.reveal p {
+  margin-block: 5px;
+  font-size: 16px;
+  color: #444853;
+  overflow-wrap: anywhere;
+}
+.reveal .legend {
+  margin-top: 10px;
+}
+.challenge-toolbar {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 21px;
+}
+.challenge-toolbar .copy {
+  font-size: 13px;
+}
+.challenge-results {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 14px;
+}
+.challenge-results table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: right;
+}
+.small-row th,
+.small-row td {
+  padding: 11px 8px;
+  white-space: nowrap;
+}
+.small-row th {
+  font-weight: 520;
+}
+.small-row :is(th, td):first-child {
+  text-align: center;
+  width: 50px;
+  padding-left: 14px;
+}
+.small-row:not(.mine) td:first-child {
+  color: var(--muted);
+}
+.small-row th:nth-child(2) {
+  text-align: left;
+  white-space: normal;
+}
+.small-row :is(th, td):last-child {
+  padding-right: 20px;
+}
+.small-row strong {
+  gap: 10px;
+  overflow-wrap: anywhere;
+  font-weight: 560;
+}
+.challenge-results tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+.chart-labels {
+  background: var(--wash);
+  font-size: 13px;
+  color: var(--muted);
+}
+.small-row.mine {
+  color: var(--action);
+  background: var(--tint);
+  font-weight: 620;
+}
+.finish .round-note {
+  margin-top: 14px;
+}
+.finish h2 {
+  margin-block: 38px 12px;
+  font-size: 23px;
+}
+.answer-review summary span {
+  margin-left: auto;
+}
+.answer-review p {
+  overflow-wrap: anywhere;
+  margin-bottom: 8px;
+}
+.answer-review .clip-link {
+  margin-block: 6px 16px;
+}
+@media (max-width: 600px) {
+  .challenge-intro {
+    font-size: 16px;
+  }
+  .round {
+    margin-top: 22px;
+    border-width: 1px 0;
+    border-radius: 0;
+    padding: 19px 0;
+    box-shadow: none;
+  }
+  .answer-buttons .text-button,
+  .answer-buttons .text-button span {
+    font-size: 12px;
+  }
+  .answer-buttons .primary {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .answer textarea {
+    font-size: 16px;
+  }
+  .challenge-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 18px 0 6px;
+  }
+  .challenge-foot .copy {
+    padding-inline: 0;
+    color: var(--action);
+  }
+  .challenge-toolbar > .copy {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .challenge-toolbar {
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .small-row {
+    font-size: 13px;
+  }
+  .small-row th,
+  .small-row td {
+    padding: 10px 4px;
+  }
+  .small-row :is(th, td):first-child {
+    width: 28px;
+    padding-left: 7px;
+  }
+  .small-row :is(th, td):last-child {
+    padding-right: 10px;
+  }
+  .chart-labels {
+    font-size: 11px;
+  }
+  .small-row strong {
+    gap: 7px;
+  }
+  .small-row .model-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.enter-round {
+  margin-top: 16px;
+  max-width: 470px;
+  font-size: 13px;
+}
+.enter-round summary {
+  cursor: pointer;
+  font-weight: 510;
+  color: var(--action);
+  width: fit-content;
+}
+.enter-round form {
+  margin-top: 12px;
+}
+.enter-round label {
+  font-weight: 570;
+}
+.enter-round form > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: 6px;
+}
+.enter-round input {
+  min-width: 0;
+  width: 170px;
+  height: 40px;
+  background: #fff;
+  border: 1px solid var(--control);
+  border-radius: 9px;
+  padding-inline: 10px;
+  font-family: var(--mono);
+  font-size: 16px;
+}
+.enter-round input::placeholder {
+  font-family: 'Inter Variable', Arial, sans-serif;
+  font-size: 14px;
+}
+.enter-round button {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .challenge-toolbar > .primary {
+    width: auto;
+    flex: 1;
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .challenge-toolbar > .copy {
+    margin-top: 2px;
+    padding: 0;
+    min-height: 32px;
+  }
+}
+@media (max-width: 365px) {
+  .challenge-toolbar > .primary {
+    font-size: 12px;
+    padding-inline: 7px;
+    gap: 6px;
+  }
+}

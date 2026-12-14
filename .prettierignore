@@ -5,4 +5,5 @@ public
 data
 results
 dist
+portable
 package-lock.json

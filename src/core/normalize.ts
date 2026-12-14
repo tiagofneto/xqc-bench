@@ -1,4 +1,4 @@
-// en-verbatim-v1. Keep this table public and identical for both sides of the comparison.
+// en-verbatim-v1. Keep this table identical for both sides of the comparison.
 const small =
   'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(
     ' ',

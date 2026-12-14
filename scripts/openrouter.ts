@@ -48,7 +48,7 @@ export type Reply = {
   transient: boolean
 }
 
-export function client(key: string, fetcher = fetch) {
+export function client(key: string, fetcher = fetch, audio = readWav) {
   if (!key.trim()) throw new Error('Set OPENROUTER_API_KEY in .env to make a live request.')
   if (protocol.api !== endpoint)
     throw new Error('Unexpected API endpoint. Refusing to send credentials.')
@@ -56,7 +56,7 @@ export function client(key: string, fetcher = fetch) {
     // Local IO or integrity failures should stop the run, never trigger retries.
     const request = {
       model: model.id,
-      input_audio: { data: readWav(clip).toString('base64'), format: protocol.audio.format },
+      input_audio: { data: audio(clip).toString('base64'), format: protocol.audio.format },
       ...protocol.options,
     }
     let response: Response

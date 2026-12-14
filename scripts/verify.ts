@@ -8,6 +8,8 @@ import { words } from '../src/core/normalize.ts'
 import origins from '../data/sources.json' with { type: 'json' }
 import readings from '../data/listening.json' with { type: 'json' }
 import crops from '../data/framing.json' with { type: 'json' }
+import cueData from '../data/cues.json' with { type: 'json' }
+import { trackFor } from '../src/core/cues.ts'
 
 import { release } from './runs.ts'
 import { report } from '../src/core/report.ts'
@@ -17,6 +19,7 @@ import scorecard from '../results/scorecard.json' with { type: 'json' }
 const sources: Record<string, Source> = origins
 const listening: Record<string, { text: string; confidence: string }[]> = readings
 const framing: Record<string, Record<string, number>> = crops
+const tracks: Record<string, (string | number)[][]> = cueData
 const ordered = (strings: string[]) => strings.slice().sort()
 const ids = ordered(clips.map((c) => c.id))
 
@@ -41,6 +44,7 @@ const readingKey = (s: string) =>
 function verifyInputs() {
   assert.deepEqual(protocol.audio, { format: 'wav', sampleRate: 16000, channels: 1, bits: 16 })
   assert.deepEqual(ordered(Object.keys(listening)), ids)
+  assert.deepEqual(ordered(Object.keys(tracks)), ordered(clips.filter(scored).map((c) => c.id)))
   assert.deepEqual(ordered(Object.keys(framing)), ids)
   assert.deepEqual(ordered(Object.keys(sources)), ordered([...new Set(clips.map((c) => c.source))]))
   assert.equal(new Set(ids).size, clips.length)
@@ -53,6 +57,7 @@ function verifyInputs() {
 
   for (const clip of clips) {
     const { id, source, startMs, endMs, reference } = clip
+    trackFor(clip, tracks[id])
     assert.ok(clip.event.length && clip.title.length && clip.note.length, id)
     assert.ok(
       Number.isInteger(startMs) && startMs >= 0 && Number.isInteger(endMs) && endMs > startMs,

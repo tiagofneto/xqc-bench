@@ -1,0 +1,283 @@
+{
+  "vod-review": [
+    [0, "I don't, I don't know how anybody can sit here"],
+    [1800, "and actually fucking watch this"],
+    [2690, "and listen to this shit."]
+  ],
+  "twitch-account": [
+    [0, "How about, uh, Dad,"],
+    [1480, "you make a Twitch account?"],
+    [2710, "So you, if you say some fucked up shit,"],
+    [4870, "you're liable and you get banned and I'm chilling."]
+  ],
+  "cursive": [
+    [0, "Uh, I speak cursive, yeah."],
+    [1520, "Sometimes I can speak in hieroglyphs and shit."]
+  ],
+  "chopper": [
+    [0, "I'm about to get another chopper gunner."]
+  ],
+  "take-your-time": [
+    [0, "I said, do your thing, man, take your time."],
+    [1590, "If you're here in a minute, you're here in a minute."],
+    [2640, "If you're here in an hour, you're here in an hour."],
+    [3590, "If you don't show up, you don't show up."],
+    [4300, "It is what it is. No problem."]
+  ],
+  "twitch-subtitles": [
+    [0, "They could, yeah, but it's expensive"],
+    [1220, "to run it across the, the platform, yeah."]
+  ],
+  "table-math": [
+    [0, "Since I'm locked on ten, right?"],
+    [2460, "It would be my ten,"],
+    [4050, "your fifteen, twenty-five total."]
+  ],
+  "mega-cooking": [
+    [0, "I want these teams,"],
+    [1510, "these AI guys,"],
+    [3540, "to start mega cooking"],
+    [6180, "on some cars."]
+  ],
+  "back-to-work": [
+    [0, "I want you to scold them"],
+    [1470, "and tell them to get to work"],
+    [2510, "and put all the agents at work."],
+    [4620, "They're not doing any more biomes."],
+    [5800, "We need new biomes."],
+    [7630, "Get everybody back to work"],
+    [9490, "before I get really mad."]
+  ],
+  "swarm": [
+    [0, "Me and Claude, we have a code."],
+    [1530, "When I say swarm,"],
+    [3140, "he hires"],
+    [4410, "the most sophisticated agents"],
+    [6770, "wherever he can find them."]
+  ],
+  "cook-mode": [
+    [0, "I am asking you to listen."],
+    [2150, "Um, so,"],
+    [3630, "when I say swarm,"],
+    [4560, "we're going cook mode."],
+    [5750, "Understood?"]
+  ],
+  "jungle": [
+    [0, "Yo!"],
+    [920, "Loads of toads!"],
+    [3350, "Welcome to the jungle!"],
+    [5670, "Thanks for subscribing!"]
+  ],
+  "condensation": [
+    [0, "Water collects as droplets on a cold surface"],
+    [2540, "when humid air is in contact with."],
+    [5290, "So you make water?"]
+  ],
+  "six-consoles": [
+    [0, "Sound filter,"],
+    [1430, "six monitors,"],
+    [3050, "pedals, drums,"],
+    [5080, "um, uh, gaming guitar controllers,"],
+    [7290, "six consoles,"],
+    [9220, "ten computers."]
+  ],
+  "dog-cam": [
+    [0, "Sound pads, speakers,"],
+    [2310, "antenna, satellite,"],
+    [4600, "dog, dog cam,"],
+    [6340, "cat cam, cat tree."]
+  ],
+  "delay": [
+    [0, "Fifteen-minute delay!"],
+    [1360, "And then what?"],
+    [4720, "Then what?"],
+    [5730, "I talk to myself"],
+    [7140, "like some crazy"],
+    [8870, "complete idiot?"]
+  ],
+  "viewers": [
+    [0, "Dude, the, the viewers will grow up,"],
+    [2220, "have children, go to college,"],
+    [4110, "graduate, get married,"],
+    [5850, "get six kids,"],
+    [7120, "die, come back alive,"],
+    [8910, "get rezzed."]
+  ],
+  "cs-round": [
+    [0, "I didn't throw it yet."],
+    [960, "Want me to throw it?"]
+  ],
+  "enunciate": [
+    [0, "Me and coworker"],
+    [2780, "Sodapoppin"],
+    [5180, "both work with a guy."],
+    [9650, "And that guy is pretty good"],
+    [11920, "at what he does."]
+  ],
+  "microphone": [
+    [0, "Is that better?"],
+    [2960, "This is the Sennheiser wireless mic."]
+  ],
+  "turtles": [
+    [0, "But the shell on turtles,"],
+    [2130, "do they spawn with it?"]
+  ],
+  "hairlines": [
+    [0, "My family, dude, has"],
+    [1100, "literally perfect hair,"],
+    [2490, "perfect hairlines."],
+    [3570, "They had hair until like"],
+    [4550, "ninety degrees, uh, old."]
+  ],
+  "fishing": [
+    [0, "I have, I have a question."],
+    [790, "Why didn't they just, at the end of the line,"],
+    [2730, "put a hook,"],
+    [3540, "put a hook on it, right?"],
+    [6290, "And as soon as they caught the, the tiger."]
+  ],
+  "my-cat": [
+    [0, "Not only does my cat do nothing,"],
+    [1690, "nothing crazy at all."],
+    [3180, "You know what my cat does, dude?"],
+    [4250, "My cat can't even be petted properly."]
+  ],
+  "incubator": [
+    [0, "He microwaved it!"],
+    [2240, "Oh, it's the incubator."]
+  ],
+  "floor": [
+    [0, "I just dropped down like a dumbass."]
+  ],
+  "i-spoke-clearly": [
+    [0, "Wait, I spoke clearly, bitch."],
+    [1810, "That was fine."]
+  ],
+  "shopping-list": [
+    [0, "We're getting, uh, fifteen, fifteen,"],
+    [2010, "fifteen bullshit,"],
+    [3260, "uh, two bullshit"],
+    [4210, "and one, uh, shit."]
+  ],
+  "fortune": [
+    [0, "Jam a man of fortune,"],
+    [3790, "and J must seek my fortune."],
+    [7260, "Henry Avery's,"],
+    [9690, "nineteen ninety-four."]
+  ],
+  "freezing": [
+    [0, "Do you guys like get colds"],
+    [1590, "when, uh, when it's freezing?"]
+  ],
+  "pizza": [
+    [0, "I made a pizza!"],
+    [3730, "Not a door, man."]
+  ],
+  "poll": [
+    [0, "Fuck it. Just, just interpret the questions how you,"],
+    [2270, "however the fuck you want it, chat."],
+    [3680, "Just fucking vote."]
+  ],
+  "work-hard": [
+    [0, "Work hard"],
+    [4780, "and it's all gonna fucking"],
+    [6700, "pan out in the end."]
+  ],
+  "out-here": [
+    [0, "No, we were out here."],
+    [1340, "Shut up, shut up."],
+    [2410, "We were out here"],
+    [3690, "fucking risking our lives, man."]
+  ],
+  "reciprocation": [
+    [0, "Fuck, man."],
+    [760, "I'm not, I'm not faking this, dickhead."],
+    [2330, "Give me a minute."],
+    [4110, "There was not reciprocation."]
+  ],
+  "emotes": [
+    [0, "I can spam my own chat."],
+    [1470, "You can type like eight emotes"],
+    [3500, "in single messages in ten seconds."],
+    [5770, "It's too fast."]
+  ],
+  "get-there": [
+    [0, "That is really unhealthy"],
+    [2690, "to think that you're gonna be happy"],
+    [4120, "once you get there, once you get there."]
+  ],
+  "ore": [
+    [0, "Chat, what counts as ore?"],
+    [2000, "Ore or everything?"],
+    [3640, "Does, is stone an ore?"]
+  ],
+  "quit": [
+    [0, "You're all so bad,"],
+    [1600, "like, quit the game!"],
+    [2850, "There's so many things you can do with your time"],
+    [4210, "than playing Fortnite!"],
+    [5230, "You're fucking trash!"]
+  ],
+  "escape": [
+    [0, "Hi xQc,"],
+    [1240, "excited to get started"],
+    [2270, "on how to escape my owner."]
+  ],
+  "second-camera": [
+    [0, "So then what happened is,"],
+    [1450, "I guess, I guess I can't put my second,"],
+    [2500, "I, I can't put my cam on."],
+    [3580, "I need to get a second camera."]
+  ],
+  "alert": [
+    [0, "Okay, alert!"],
+    [1610, "We have a problem."],
+    [3520, "We have a problem."],
+    [5290, "We are getting mogged."],
+    [7060, "I don't know if you know what that means,"],
+    [7880, "but we are currently getting mogged."]
+  ],
+  "benchmark": [
+    [0, "Another game"],
+    [1450, "is looking better than us in certain ways,"],
+    [3400, "and we must do better."]
+  ],
+  "astra": [
+    [0, "Okay, Astra has now been promoted"],
+    [2670, "and hired into the main squad."],
+    [4450, "Welcome that, that squad"],
+    [6280, "to the main team."],
+    [7410, "The Avengers are now assembled."]
+  ],
+  "fired": [
+    [0, "I said I liked it."],
+    [755, "I lied just to see and test you."],
+    [2980, "All fired!"]
+  ],
+  "theseus": [
+    [0, "No, it's the ship of Theseus."]
+  ],
+  "keeping-up": [
+    [0, "Dude, you're more delusional than you're annoying."],
+    [1440, "That's fucking crazy."],
+    [2470, "Fuck, man."]
+  ],
+  "bots": [
+    [0, "And it's time to stop this fucking"],
+    [1350, "bot fucking behavior, man."],
+    [3020, "It's fucking stupid as shit, dude."]
+  ],
+  "viewership": [
+    [0, "By always showing people,"],
+    [1380, "by always showing people that, uh,"],
+    [2840, "that, uh, that's how it works,"],
+    [4600, "we get nowhere, dude."]
+  ],
+  "cars": [
+    [0, "Now here's what I want you to do."],
+    [1580, "You're going to go on the internet."],
+    [2820, "You're gonna find real cars."],
+    [4540, "You're gonna download"],
+    [5460, "and catalog blueprints."]
+  ]
+}

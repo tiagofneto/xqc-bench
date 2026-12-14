@@ -1,20 +1,42 @@
-#!/usr/bin/env python3
 """Recreate benchmark inputs or site excerpts from local source recordings."""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 WEB = ROOT / 'public'
 CLIPS = json.loads((DATA / 'clips.json').read_text())
 FOCUS = json.loads((DATA / 'framing.json').read_text())
+
+
+FEATURES = {f['id']: f for f in json.loads((DATA / 'features.json').read_text())}
+
+
+def feature_preview(tmp, src, wav, start, duration, key):
+    # Tighter camera view only on the homepage. The full excerpt is one click away.
+    spec = FEATURES[key]
+    x, y, w, h = spec['crop']
+    dst = WEB / 'featured'
+    dst.mkdir(parents=True, exist_ok=True)
+    crop = f'crop={w}:{h}:{x}:{y},scale=768:488:flags=lanczos,setsar=1'
+    video, still = tmp / 'preview.mp4', tmp / 'frame.webp'
+    ffmpeg('-ss', start, '-i', src, '-i', wav, '-t', duration,
+           '-map', '0:v:0', '-map', '1:a:0', '-map_metadata', '-1', '-map_chapters', '-1',
+           '-vf', f'fps=30:start_time=0,{crop},format=yuv420p',
+           '-c:v', 'libx264', '-preset', 'fast', '-threads', 3, '-crf', 19, '-g', 30,
+           '-c:a', 'aac', '-ac', 1, '-ar', 48000, '-b:a', '96k', video)
+    finish_video(video)
+    ffmpeg('-ss', f'{float(start)+spec["second"]:.4f}', '-i', src, '-vf', crop, '-frames:v', 1,
+           '-an', '-c:v', 'libwebp', '-quality', 92, still)
+    for result in (video, still):
+        result.replace(dst / (key + result.suffix))
 
 
 def sha256(path: Path) -> str:
@@ -26,6 +48,16 @@ def ffmpeg(*args):
         ['ffmpeg', '-hide_banner', '-nostdin', '-loglevel', 'error', '-y', *map(str, args)],
         check=True,
     )
+
+
+def finish_video(video: Path):
+    # A single CRF encode can leave the MP4 average bitrate at zero. This
+    # stalled WebKit even with the whole clip buffered. Stream copy fills
+    # the field from the finished tracks and keeps the index at the start.
+    indexed = video.with_suffix('.indexed.mp4')
+    ffmpeg('-i', video, '-map', 0, '-c', 'copy', '-movflags', '+faststart',
+           '-movie_timescale', 48000, indexed)
+    indexed.replace(video)
 
 
 def absolute_time(ms: int) -> str:
@@ -52,16 +84,21 @@ def prepare(clip, sources: Path, *, web: bool):
         if not web:
             return
 
+        if key in FEATURES:
+            feature_preview(tmp, src, wav, start, duration, key)
+
         # Only the WAV above is sent for inference. AAC here serves browser playback.
+        # The cut can fall between source frames. Pad the first picture to time zero
+        # so the audio and video tracks start together even on a fractional seek.
         video = tmp / 'play.mp4'
         ffmpeg('-ss', start, '-i', src, '-i', wav, '-t', duration,
                '-map', '0:v:0', '-map', '1:a:0', '-map_metadata', '-1', '-map_chapters', '-1',
-               '-vf', 'fps=30,scale=w=960:h=540:force_original_aspect_ratio=decrease:'
+               '-vf', 'fps=30:start_time=0,scale=w=960:h=540:force_original_aspect_ratio=decrease:'
                'force_divisible_by=2:flags=lanczos,setsar=1,format=yuv420p',
                '-c:v', 'libx264', '-preset', 'fast', '-threads', 3, '-crf', 22,
                '-maxrate', '2400k', '-bufsize', '4800k', '-g', 30,
-               '-c:a', 'aac', '-ac', 1, '-ar', 48000, '-b:a', '96k',
-               '-movflags', '+faststart', video)
+               '-c:a', 'aac', '-ac', 1, '-ar', 48000, '-b:a', '96k', video)
+        finish_video(video)
         poster = tmp / 'cover.webp'
         thumb = tmp / 'thumb.webp'
         spec = FOCUS[key]
@@ -89,7 +126,7 @@ def main():
     parser.add_argument('--web', action='store_true', help='Also encode previews, posters and thumbnails')
     args = parser.parse_args()
     if not shutil.which('ffmpeg'):
-        parser.error('Add ffmpeg to PATH. See docs/media.md.')
+        parser.error('Add ffmpeg to PATH to prepare excerpts.')
     if args.clip and (set(args.clip) - {c['id'] for c in CLIPS}):
         parser.error('Unknown clip ID')
     for clip in CLIPS:

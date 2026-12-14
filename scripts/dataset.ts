@@ -13,7 +13,7 @@ export const protocol = settings
 export const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex')
 
 // Only things that can change the HTTP request enter this key. References,
-// review notes and scoring rules can change without paying for inference again.
+// the scoring rules can change without paying for inference again.
 const { api, options, audio } = protocol
 export const requestHash = sha256(JSON.stringify({ api, options, audio }))
 

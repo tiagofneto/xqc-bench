@@ -1,0 +1,145 @@
+.hear-context {
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  margin-block: -6px;
+  color: var(--action);
+  font-weight: 550;
+  font-size: 12px;
+}
+.hear-context:hover {
+  text-decoration: underline;
+}
+html:has(.exchange[open]) {
+  overflow: hidden;
+}
+.exchange {
+  color: var(--ink);
+  padding: 0;
+  width: min(566px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  border: none;
+  border-radius: 17px;
+  box-shadow: 0 16px 76px #090a2344;
+}
+.exchange::backdrop {
+  background: #070715a8;
+  backdrop-filter: blur(7px);
+}
+.exchange > div {
+  padding: 27px 28px;
+}
+.exchange header,
+.segment-key span {
+  display: flex;
+  gap: 12px;
+}
+.exchange header {
+  justify-content: space-between;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+.exchange header .square {
+  margin: -8px -9px 0 0;
+}
+.exchange h2 {
+  margin-top: 5px;
+  font-size: 24px;
+}
+.exchange p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #454755;
+}
+.exchange .player {
+  margin-top: 22px;
+}
+.exchange .player-controls {
+  padding: 22px 18px;
+  gap: 11px;
+}
+.exchange .player-time .compact-time {
+  display: inline;
+}
+.exchange .player-time span:not(.compact-time) {
+  display: none;
+}
+.segment-key span {
+  align-items: center;
+  font-size: 13px;
+  font-weight: 530;
+  gap: 7px;
+  color: var(--action);
+  margin: 13px 0 22px;
+}
+.segment-key span::before {
+  content: '';
+  height: 12px;
+  width: 13px;
+  border-inline: 1.5px solid var(--accent);
+  background: #5145ed33;
+}
+.exchange .actions {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.exchange .actions .button {
+  font-size: 13px;
+}
+.exchange .context-source {
+  margin-top: 21px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.exchange .external {
+  color: var(--action);
+  font-weight: 500;
+  gap: 2px;
+  white-space: nowrap;
+}
+.exchange .external:hover {
+  text-decoration: underline;
+}
+@media (max-width: 520px) {
+  .exchange > div {
+    padding: 22px 20px;
+  }
+  .exchange h2 {
+    font-size: 22px;
+  }
+  .exchange p {
+    font-size: 14px;
+  }
+  .exchange .player-controls {
+    padding: 18px 13px;
+    gap: 6px;
+  }
+  .exchange .player-controls .play {
+    width: 35px;
+    height: 35px;
+  }
+  .exchange .player-controls .seek {
+    height: 45px;
+  }
+  .exchange .button.outline {
+    padding-inline: 11px;
+    flex: 1;
+  }
+}
+@media (max-width: 370px) {
+  .hear-context {
+    font-size: 11.5px;
+  }
+  .hear-context svg {
+    display: none;
+  }
+  .exchange > div {
+    padding-inline: 15px;
+  }
+  .exchange .player-time {
+    display: none;
+  }
+}

@@ -1,0 +1,40 @@
+.writing-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-block: -6px;
+}
+.writing-replay {
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--action);
+  gap: 5px;
+  border-radius: 7px;
+  margin-inline-end: -6px;
+  padding-inline: 6px;
+}
+.writing-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.writing-keys kbd {
+  color: var(--muted);
+  font: 500 11px/1.5 var(--mono);
+  border: 1px solid var(--control);
+  border-radius: 4px;
+  padding-inline: 4px;
+}
+@media (hover: hover) {
+  .writing-replay:hover {
+    background: var(--wash);
+  }
+}
+@media (max-width: 550px), (pointer: coarse) {
+  .writing-keys kbd {
+    display: none;
+  }
+}

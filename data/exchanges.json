@@ -1,0 +1,164 @@
+{
+  "cursive": {
+    "source": "iu1mnx8G7xM",
+    "startMs": 14100,
+    "endMs": 26120,
+    "matchSample": 57280,
+    "sha256": "0f8e5b53cc279bb6271a670caad9ebf8ce60d997a9bc7ca90e200a2c07639a6a",
+    "note": "The preceding speaker supplies the word “cursive.” After the cut, xQc repeats “hieroglyphs” twice."
+  },
+  "theseus": {
+    "source": "4ZgTdoBNNjU",
+    "startMs": 6370,
+    "endMs": 13450,
+    "matchSample": 47312,
+    "sha256": "4e274f6661e0dd540182d46c9cc7717bdfd840ae6b2a48af222b78c04faad2de",
+    "note": "A player asks about planks, then repeats the name of the thought experiment after xQc answers."
+  },
+  "take-your-time": {
+    "source": "ifBMbJbzr4k",
+    "startMs": 53420,
+    "endMs": 68260,
+    "matchSample": 42240,
+    "sha256": "fd8538335f3e768fe8821f5d4fa255eec4d8ea7fcba042bc3a328119255d0962",
+    "note": "Listen to the request to slow down just before the clip and the reply about subtitles after it."
+  },
+  "table-math": {
+    "source": "1UqymsaGsU0",
+    "startMs": 18450,
+    "endMs": 27700,
+    "matchSample": 42240,
+    "sha256": "c50c862a38da43807dfb468b62a510b59c6428ee450c2573d932684d1039bf88",
+    "note": "Before the count, the other player asks xQc to repeat himself. Listen for where the laughter starts."
+  },
+  "reciprocation": {
+    "source": "ICh3zdKMA3U",
+    "startMs": 137300,
+    "endMs": 148320,
+    "matchSample": 59520,
+    "sha256": "e4641cea42d073472c8887bfb78bd01bd45a1410c9e7c1d5f440647af7353deb",
+    "note": "There’s another attempt at the word just before the cut. The extra audio helps explain the restart, but the quick word before “give me a minute” is still unclear."
+  },
+  "documentaries": {
+    "source": "2pE6j5sxJcs",
+    "startMs": 45,
+    "endMs": 15300,
+    "matchSample": 67440,
+    "sha256": "c0a1984232e58a30cc38b16ab40b94e9a6a6be1903266a0eaad39db9862da753",
+    "note": "The question mentions 23andMe before xQc starts answering. It gives the DNA sample a context, though several individual words remain unclear."
+  },
+  "beacon": {
+    "source": "iecVXdEWH2c",
+    "startMs": 9400,
+    "endMs": 18500,
+    "matchSample": 28320,
+    "sha256": "699a9af867ce0c3ccaedf2cf0c080576daf39f1aebb8071bc7961113bf6c2d4c",
+    "note": "After the first two calls, he repeats the instruction a third time. His teammate interrupts and xQc makes a fourth, slower attempt."
+  },
+  "going-somewhere": {
+    "source": "ICh3zdKMA3U",
+    "startMs": 1550,
+    "endMs": 9680,
+    "matchSample": 50080,
+    "sha256": "c2332f57cbdd20d45abe4da9c1f05d4be227c430e08856e7f09265c4912481f0",
+    "note": "The greeting and reply frame a question. The conversation cuts off before xQc can repeat it."
+  },
+  "the-city": {
+    "source": "3NXSfzPx1qw",
+    "startMs": 2582270,
+    "endMs": 2588780,
+    "matchSample": 5929,
+    "sha256": "bc28f16d030681a0ed7b6ea9fd28dc0bb7fc1b564af29a08bb56224c9769684b",
+    "note": "This copy lacks the impact sound at the beginning of the short. After a teammate asks, xQc says a shorter version of the line.",
+    "format": "249-drc"
+  },
+  "bottom-string": {
+    "source": "0VuU714Zeaw",
+    "startMs": 626400,
+    "endMs": 636040,
+    "matchSample": 8121,
+    "sha256": "ce765a096a96559e461ea2e553b945535698a5e25f8b0024e470ce9dd20e7110",
+    "note": "The original Minecraft run has the same question without the later reaction. Listen for the repeated word before “string.”",
+    "format": "139"
+  },
+  "twitch-account": {
+    "source": "TKU1gy2WG1U",
+    "startMs": 430,
+    "endMs": 11930,
+    "matchSample": 26400,
+    "sha256": "1e0491f774b70b9af5d9d077a7e9af32b3c676e59273d61f35e32aa77356f0f3",
+    "note": "He introduces the idea just before the clip. His father asks what it means after the laughter. The reply helps place “Dad” but leaves the brief restart open."
+  },
+  "fishing": {
+    "source": "mtaKJ2HnvN4",
+    "startMs": 93880,
+    "endMs": 104175,
+    "matchSample": 26880,
+    "sha256": "8521b5c5f3c08048856b32e2b90f08dd3f79af4fdb91d604e2181305c1c973ad",
+    "note": "The narrator finishes just before xQc starts his question. Listen for the two short sounds before “a question.” The cut after “tiger” is in the source."
+  },
+  "dog-cam": {
+    "source": "RuERcyUwpZk",
+    "startMs": 12460,
+    "endMs": 26730,
+    "matchSample": 53440,
+    "sha256": "4cb4a80b2bea2f1b740db067797e2de10c0187f4c435ffb7984fc2a3b18de3c0",
+    "note": "The list starts earlier. Compare the endings of “computers” and “wires” with “pads” and “satellite.” He switches to much shorter items as the list goes on."
+  },
+  "second-camera": {
+    "source": "8vnoMRwHWHE",
+    "startMs": 8430,
+    "endMs": 15176,
+    "matchSample": 20640,
+    "sha256": "f83cf9b0f2e7b4532373fa38b79fa7b50673da0880406743a5faa3e11d0bd2ad",
+    "note": "He says he needs a second camera, then immediately says he has one. The repeated phrase helps distinguish “second” from the false starts earlier on."
+  },
+  "astra": {
+    "source": "6PB11HC_pzA",
+    "startMs": 874930,
+    "endMs": 899080,
+    "matchSample": 11840,
+    "sha256": "98e5ba24660c411b6ced4943c1be9fd464a26c646e866b237d1bac850d44967a",
+    "note": "He repeats the name about 20 seconds in, after firing the other agent. The spelling comes from the coding interface. The models received no video."
+  },
+  "blue-shirt": {
+    "source": "CUvVULE_UOg",
+    "startMs": 1210,
+    "endMs": 8530,
+    "matchSample": 20000,
+    "sha256": "83d8f22f214ceddd838b5691e6f95d42a4022e7a429e70ee374d973e8be0f497",
+    "note": "A short sound plays before the outburst. Another upload has the same sound. Neither supplies the request he seems to be answering. Listen for the break before the final question."
+  },
+  "moon-runes": {
+    "source": "ICh3zdKMA3U",
+    "startMs": 49780,
+    "endMs": 57550,
+    "matchSample": 38753,
+    "sha256": "c02a7e3ff229fb704f19b2c9454e8c017929b1b12a5d9aeaa8668c37c56a66cb",
+    "note": "This wider shot starts with a laugh and leaves the end of the sentence clear of the outro music. The restart after “no way” is still difficult to separate."
+  },
+  "rooftop": {
+    "source": "qsAnwQx-QX0",
+    "startMs": 7490,
+    "endMs": 15960,
+    "matchSample": 47520,
+    "sha256": "b0158af20b688bf5bbb53be7a0da53018637cc38fad233e2dbdf66d4c73622bb",
+    "note": "Listen to the other players before and after the shout. A teammate asks where someone is, but nobody repeats the question."
+  },
+  "my-goals": {
+    "source": "5C9Ea0QkSmM",
+    "startMs": 37720,
+    "endMs": 50306,
+    "matchSample": 640,
+    "sha256": "2e5350b692fc642ac280c6655ad9ab300783f78fa4fd06a39b3a59c75e65c270",
+    "note": "He continues the thought about progress after the clip. Another voice overlaps the end. He never goes back to the phrase just before “opportunity.”"
+  },
+  "controller": {
+    "source": "4ZgTdoBNNjU",
+    "startMs": 11350,
+    "endMs": 20660,
+    "matchSample": 34880,
+    "sha256": "e58aeab69294f8cbf46a0738849e9d5774975cbd43f5a93a01808a59e0fa61e6",
+    "note": "A player finishes talking about Theseus just before the score. Listen to xQc’s next question and the response. Nobody repeats the numbers."
+  }
+}

@@ -2,7 +2,8 @@ import { existsSync, readFileSync, mkdirSync, renameSync, writeFileSync, unlinkS
 import { dirname, join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { hostname } from 'node:os'
-import { clips, requestHash, root } from './dataset.ts'
+import { clips, requestHash, root, sha256 } from './dataset.ts'
+import metadata from '../results/run.json' with { type: 'json' }
 import { indexPredictions } from '../src/core/summary.ts'
 import type { Clip, Model, Snapshot } from '../src/core/types.ts'
 
@@ -23,7 +24,8 @@ export type Attempt = {
   error?: string
 }
 
-export type Run = Snapshot & { attempts: Attempt[] }
+export type RunSettings = { budget: number; models: string[]; clips: string[] }
+export type Run = Snapshot & { attempts: Attempt[]; settings?: RunSettings }
 export type Pair = { model: Model; clip: Clip }
 export const empty = (): Snapshot => ({ schema: 1, requestHash, models: [], predictions: [] })
 export const emptyRun = (): Run => ({ ...empty(), attempts: [] })
@@ -34,30 +36,69 @@ export function runPath(name: string, folder = localFolder) {
   return join(folder, name + '.json')
 }
 
-export function readSnapshot(file: string): Snapshot {
-  const snapshot = JSON.parse(readFileSync(file, 'utf8'))
+function parseSnapshot(data: Buffer, file: string, inputs = clips): Snapshot {
+  const snapshot = JSON.parse(data.toString('utf8'))
   if (snapshot.schema !== 1 || snapshot.requestHash !== requestHash) {
     throw new Error('Different request configuration in ' + file + '. Use a new isolated run.')
   }
-  indexPredictions(snapshot, clips)
+  indexPredictions(snapshot, inputs)
   return snapshot
 }
 
-export function readRun(path: string): Run {
+export function readRun(path: string, inputs = clips): Run {
   if (!existsSync(path)) return emptyRun()
-  const run = readSnapshot(path) as Run
+  const run = parseSnapshot(readFileSync(path), path, inputs) as Run
   if (!Array.isArray(run.attempts) || !Number.isFinite(exposure(run)))
     throw new Error('Invalid run ledger.')
+  if (run.settings !== undefined) {
+    const { budget, models, clips: saved } = run.settings
+    if (
+      !Number.isFinite(budget) ||
+      budget <= 0 ||
+      [models, saved].some(
+        (ids) => !Array.isArray(ids) || !ids.length || ids.some((id) => typeof id !== 'string'),
+      )
+    )
+      throw new Error('Invalid saved run settings.')
+  }
   return run
 }
 
-export function release(): Snapshot {
-  return existsSync(releaseFile) ? readSnapshot(releaseFile) : empty()
+const frozen = [
+  'data/clips.json',
+  'data/protocol.json',
+  'data/models.json',
+  'data/listening.json',
+  'data/sources.json',
+] as const
+
+// Integrity covers editorial choices as well as predictions. In particular,
+// edits to an event ID or reference text would leave all audio hashes intact.
+function checkInputs(base: string) {
+  for (const file of frozen) {
+    const path = join(base, file)
+    if (!existsSync(path) || sha256(readFileSync(path)) !== metadata.sha256[file]) {
+      throw new Error('The original input ' + file + ' is missing or changed. Restore it from Git.')
+    }
+  }
+}
+
+export function release(file = releaseFile, inputRoot = root): Snapshot {
+  // A missing or truncated cache must never schedule the original 600 paid
+  // requests when someone only asked to add a model.
+  const restore = 'Restore results/responses.json from Git or use --fresh NAME for an isolated run.'
+  if (!existsSync(file)) throw new Error('Missing original results. ' + restore)
+  const data = readFileSync(file)
+  if (sha256(data) !== metadata.sha256['results/responses.json'])
+    throw new Error('Original results failed the checksum. ' + restore)
+  checkInputs(inputRoot)
+  return parseSnapshot(data, file)
 }
 
 export function combine(original: Snapshot, extra: Snapshot): Snapshot {
   if (original.requestHash !== extra.requestHash) throw new Error('Mismatched API settings.')
-  const models = [...new Map([...extra.models, ...original.models].map((m) => [m.id, m])).values()]
+  const pinned = new Set(original.models.map((m) => m.id))
+  const models = [...original.models, ...extra.models.filter((m) => !pinned.has(m.id))]
   const combined = {
     ...empty(),
     models,
