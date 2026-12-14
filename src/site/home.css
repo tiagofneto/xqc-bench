@@ -8,6 +8,7 @@
 .intro h1 {
   font-size: clamp(42px, 5.59vw, 68px);
   font-weight: 640;
+  font-variation-settings: 'opsz' 32;
   line-height: 1.04;
   letter-spacing: -0.036em;
   text-wrap: initial;
@@ -21,7 +22,7 @@
   line-height: 1.54;
   letter-spacing: -0.015em;
   font-weight: 410;
-  max-width: 475px;
+  max-width: 500px;
   color: var(--muted);
   margin: 19px 0 28px;
   text-wrap: pretty;

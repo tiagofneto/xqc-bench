@@ -19,12 +19,11 @@ const inputs = import.meta.glob<string>('/data/audio/*.wav', {
 })
 export const { peaks, overview, exchanges } = archive
 export const clips: Clip[] = manifest
-export const { snapshot, index } = unpack(archive.packed, clips)
+export const { models, index, transcriptCount } = unpack(archive.packed, clips)
 const rawTracks: Record<string, (string | number)[][]> = cues
 export const tracks = Object.fromEntries(clips.map((c) => [c.id, trackFor(c, rawTracks[c.id])]))
 export const sources: Record<string, Source> = originals
 export const protocol = settings
-export const models = snapshot.models
 export const custom = models.length > panel.models.length
 export const eligible = clips.filter(scored)
 export const unresolved = clips.filter((c) => !scored(c))

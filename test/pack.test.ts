@@ -8,17 +8,33 @@ import { pack, unpack } from '../src/site/pack.ts'
 
 function roundTrip(original: Snapshot) {
   const packed = pack(original, clips)
-  const { snapshot, index } = unpack(JSON.parse(JSON.stringify(packed)), clips)
-  assert.deepEqual(snapshot, original)
-  const scored = indexPredictions(original, clips)
-  assert.deepEqual(index, scored)
-  assert.deepEqual(
-    leaderboard(snapshot.models, index, clips),
-    leaderboard(original.models, scored, clips),
+  const json = JSON.stringify(packed)
+  const { models, index, transcriptCount } = unpack(JSON.parse(json), clips)
+  assert.deepEqual(models, original.models)
+  assert.equal(transcriptCount, original.predictions.length)
+  assert.doesNotMatch(
+    json,
+    /"(requestHash|date|latencyMs|provider|cost|inputTokens|outputTokens)":/,
   )
-  for (const p of snapshot.predictions) {
+  assert.deepEqual(
+    packed.results.map(([model, clip, text]) => ({ model, clip, text })),
+    original.predictions.map(({ model, clip, text }) => ({ model, clip, text })),
+  )
+  const scored = indexPredictions(original, clips)
+  const scores = (lookup: typeof index) =>
+    leaderboard(models, lookup, clips).map(({ model, counts, rate, rank, exact, coverage }) => ({
+      model,
+      counts,
+      rate,
+      rank,
+      exact,
+      coverage,
+    }))
+  assert.deepEqual(scores(index), scores(scored))
+  for (const p of original.predictions) {
     const entry = index.get(p.model)!.get(p.clip)!
-    assert.equal(entry.prediction, p)
+    assert.deepEqual(entry.prediction, { text: p.text, cost: null })
+    assert.deepEqual(entry.counts, scored.get(p.model)!.get(p.clip)!.counts)
     assert.equal(
       entry.clip,
       clips.find((clip) => clip.id === p.clip),
@@ -26,7 +42,7 @@ function roundTrip(original: Snapshot) {
   }
 }
 
-test('the static reader restores every response, word edit count and unscored row', () => {
+test('the static reader preserves every transcript, word edit count and unscored row', () => {
   roundTrip(release())
 })
 

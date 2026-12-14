@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Headphones, Menu, X } from 'lucide-react'
-import { models, clips, github, snapshot } from './site/data'
+import { models, clips, github, transcriptCount } from './site/data'
 import { GithubMark, Wordmark } from './site/icons'
 import Home from './site/home'
 import ModelView from './site/model'
@@ -124,9 +124,7 @@ function Footer() {
       <div className="wrap">
         <div className="foot-brand">
           <Wordmark />
-          <span className="subtle">
-            Independent benchmark · {snapshot.predictions.length} transcripts
-          </span>
+          <span className="subtle">Independent benchmark · {transcriptCount} transcripts</span>
         </div>
         <div className="foot-actions">
           <External href={github}>

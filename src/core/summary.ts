@@ -4,7 +4,7 @@ import { words } from './normalize.ts'
 
 export type Entry = {
   clip: Clip
-  prediction: Prediction
+  prediction: Pick<Prediction, 'text' | 'cost'>
   counts: Counts | null
 }
 

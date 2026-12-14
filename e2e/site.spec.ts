@@ -24,6 +24,20 @@ async function noOverflow(page: Page) {
   expect(result[0]).toBeLessThanOrEqual(result[1] + 1)
 }
 
+test('the home title fits on two lines across the responsive breakpoints', async ({ page }) => {
+  await page.goto('/')
+  const heading = page.locator('.intro h1')
+  await expect(heading).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [320, 390, 710, 711, 1111, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 })
+    const lines = await heading.evaluate(
+      (h) => h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight),
+    )
+    expect(lines, String(width)).toBeCloseTo(2, 1)
+  }
+})
+
 test('a long optional model name fits in the comparison menu', async ({ page }) => {
   await page.goto('/#/models/elevenlabs/scribe-v2')
   const dropdown = page.getByRole('combobox', { name: 'Compare with' })
